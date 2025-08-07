@@ -1,3 +1,5 @@
+import env from "dotenv";
+env.config();
 const express = require('express');
 const mongoose = require("mongoose");
 const cookieParser = require("cookie-parser");
@@ -7,7 +9,7 @@ const cors = require("cors");
 
 
 mongoose
-    .connect('mongodb+srv://ecommercewebapp:ecommerce1234@cluster0.tofodkg.mongodb.net/')
+    .connect(process.env.db_url)
     .then(()=>console.log('Mongodb connected'))
     .catch((error) => console.log(error));  
 
